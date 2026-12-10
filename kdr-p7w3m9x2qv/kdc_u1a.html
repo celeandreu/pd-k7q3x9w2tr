@@ -1,0 +1,162 @@
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+.ori1{--ac:#A8832F;--act:#FFFFFF;--rosa:#C9A24A;--bg:#F7F4EC;--ink:#0A1222;--soft:#5B6577;--ln:#E3DCCB;--caj:#0A1222;
+  max-width:520px;margin:0 auto;background:radial-gradient(120% 45% at 50% 0%,#F3EAD3 0%,var(--bg) 68%);color:var(--ink);
+  font-family:'Inter',-apple-system,'Segoe UI',Roboto,Arial,sans-serif;text-align:center;box-sizing:border-box;overflow:hidden;line-height:1.5}
+.ori1 *{box-sizing:border-box}
+.ori1 .tape{height:12px;background:repeating-linear-gradient(-45deg,var(--ac) 0 10px,#F3EAD3 10px 20px)}
+.ori1 .st{padding:24px 18px 6px}
+.ori1 .ok{display:inline-block;margin:0 0 12px;padding:6px 13px;border:1px solid var(--ac);color:var(--ac);font:700 11px 'JetBrains Mono',monospace;letter-spacing:.2em}
+.ori1 h1,.ori1 h2{font-family:'Archivo Black',Impact,'Arial Narrow',sans-serif;font-weight:400;letter-spacing:0;margin:0}
+.ori1 h1{font-size:30px;line-height:1.1;color:var(--ink)}
+.ori1 h1 em{font-style:normal;color:var(--ac);display:block}
+.ori1 .lead{margin:12px auto 0;max-width:430px;font-size:15px;color:var(--soft)}
+.ori1 .lead b{color:var(--ink)}.ori1 .lead em{font-style:normal;color:var(--ac);font-weight:800}
+.ori1 .kick{margin:22px 0 14px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--ac)}
+/* ---- la maquinita ---- */
+.ori1 .mq{position:relative;max-width:330px;margin:40px auto 0;padding-right:30px}
+.ori1 .safe{position:relative;padding:12px 12px 14px;border-radius:22px 22px 14px 14px;
+  background:linear-gradient(170deg,#c2384f 0%,#7A5E22 45%,#5c1727 100%);border:3px solid #E8C468;
+  box-shadow:inset 0 0 0 3px #5c1727,inset 0 0 0 5px #f3d98b,0 20px 40px rgba(92,23,39,.45),0 0 36px rgba(232,196,104,.35)}
+.ori1 .sign{position:relative;margin:-30px auto 12px;max-width:236px;padding:9px 8px 8px;border-radius:12px;background:linear-gradient(#2a0f16,#14080c);border:2px solid #E8C468;
+  box-shadow:0 0 18px rgba(232,196,104,.55),inset 0 0 12px rgba(0,0,0,.8)}
+.ori1 .sign b{display:block;font:400 15px/1.1 'Archivo Black',Impact,sans-serif;letter-spacing:.04em;white-space:nowrap;color:#FFE9A8;text-shadow:0 0 8px #E8C468,0 0 18px #E8603D;animation:ori1neon 1.6s ease-in-out infinite}
+.ori1 .sign small{display:block;margin-top:3px;font:700 9.5px 'JetBrains Mono',monospace;letter-spacing:.24em;color:#f3d98b}
+@keyframes ori1neon{50%{opacity:.72}}
+.ori1 .bul{display:flex;justify-content:space-between;padding:0 4px;margin:0 0 9px}
+.ori1 .bul i{width:9px;height:9px;border-radius:50%;background:#FFE9A8;box-shadow:0 0 8px 2px rgba(255,214,102,.85);animation:ori1b 1s steps(2) infinite}
+.ori1 .bul i:nth-child(even){animation-delay:.5s}
+.ori1 .bul.bj{margin:9px 0 0}
+@keyframes ori1b{50%{background:#7a3a1c;box-shadow:0 0 2px rgba(255,214,102,.25)}}
+.ori1 .abierta .bul i{animation:ori1b .22s steps(2) infinite}
+.ori1 .plate{display:flex;align-items:center;justify-content:space-between;margin:0 0 10px;padding:6px 10px;background:#14080c;border-radius:6px;border:1px solid #E8C468;
+  font:700 10px 'JetBrains Mono',monospace;letter-spacing:.16em;color:#f3d98b}
+.ori1 .led{width:11px;height:11px;border-radius:50%;background:#E0352B;box-shadow:0 0 10px #E0352B;animation:ori1par 1.1s steps(2) infinite}
+.ori1 .abierta .led{background:#4be08a;box-shadow:0 0 12px #4be08a;animation:none}
+@keyframes ori1par{50%{opacity:.25}}
+.ori1 .reels{position:relative;display:flex;gap:7px;justify-content:center;padding:12px 9px;background:#0b0506;border-radius:10px;border:3px solid #E8C468;
+  box-shadow:inset 0 6px 16px rgba(0,0,0,.9),0 0 0 2px #5c1727}
+.ori1 .reel{width:72px;height:92px;overflow:hidden;border-radius:6px;background:linear-gradient(#cfc7bc,#FFFFFF 30%,#FFFFFF 70%,#cfc7bc);position:relative;box-shadow:inset 0 0 12px rgba(0,0,0,.5)}
+.ori1 .reel:after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.4),transparent 30%,transparent 70%,rgba(0,0,0,.4));pointer-events:none}
+.ori1 .strip{display:block;transition:transform 0s cubic-bezier(.17,.67,.2,1)}
+.ori1 .strip span{display:block;height:92px;line-height:92px;font:400 58px 'Archivo Black',Impact,sans-serif;color:#2C2927}
+.ori1 .abierta .reel{background:linear-gradient(#f6d98a,#FFE9A8 30%,#FFE9A8 70%,#f6d98a);animation:ori1flash .5s steps(2) 6}
+.ori1 .abierta .strip span{color:#7A5E22}
+@keyframes ori1flash{50%{filter:brightness(1.35)}}
+.ori1 .linea{position:absolute;left:2px;right:2px;top:50%;height:2px;margin-top:-1px;background:#ff3b3b;box-shadow:0 0 8px #ff3b3b;pointer-events:none;z-index:2}
+.ori1 .linea:before,.ori1 .linea:after{content:"";position:absolute;top:-6px;border:7px solid transparent}
+.ori1 .linea:before{left:-3px;border-left-color:#ff3b3b;border-right:0}
+.ori1 .linea:after{right:-3px;border-right-color:#ff3b3b;border-left:0}
+.ori1 .abrir{display:block;width:100%;margin:14px 0 0;padding:15px 10px;border:2px solid #FFE9A8;border-radius:12px;background:linear-gradient(#ffd45a,#E8A92B 55%,#c98414);color:#4a1420;font:400 17px 'Archivo Black',sans-serif;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;box-shadow:0 5px 0 #7a4a08,0 0 20px rgba(255,214,102,.5);animation:ori1pul 1.4s ease-in-out infinite}
+.ori1 .abrir[disabled]{animation:none;opacity:.85;cursor:default}
+@keyframes ori1pul{50%{filter:brightness(1.18);transform:scale(1.02)}}
+.ori1 .nota{margin:10px 0 0;font-size:12.5px;color:#f6dfe4}
+.ori1 .bandeja{margin:12px auto 0;height:22px;max-width:200px;border-radius:0 0 12px 12px;background:#14080c;border:2px solid #E8C468;border-top:0;position:relative;overflow:hidden;box-shadow:inset 0 -6px 10px rgba(0,0,0,.8)}
+.ori1 .mon{position:absolute;bottom:-7px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#E8B02B 55%,#a8710c);border:1px solid #7a4a08;opacity:0}
+.ori1 .abierta .mon{animation:ori1mon .6s ease-out forwards}
+@keyframes ori1mon{0%{opacity:0;transform:translateY(-34px)}30%{opacity:1}100%{opacity:1;transform:none}}
+/* palanca */
+.ori1 .pal{position:absolute;right:0;top:92px;width:28px;height:110px;border:0;background:none;padding:0;cursor:pointer}
+.ori1 .pal:before{content:"";position:absolute;left:0;top:10px;width:10px;height:42px;border-radius:0 6px 6px 0;background:linear-gradient(90deg,#8d6a14,#E8C468,#8d6a14);border:2px solid #5c1727;border-left:0}
+.ori1 .pal i{position:absolute;left:8px;top:-6px;width:12px;height:60px;border-radius:6px;background:linear-gradient(90deg,#9a9a9a,#f2f2f2,#8a8a8a);transform-origin:50% 100%;transition:transform .4s ease-in;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+.ori1 .pal i:before{content:"";position:absolute;left:-7px;top:-14px;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8f8f,#d11f2f 60%,#7a0d18)}
+.ori1 .pal.tirada i{transform:translateY(34px) scaleY(.55)}
+.ori1 .pal[disabled]{cursor:default}
+/* ---- la oferta (oculta hasta abrir; sin JS se ve abierta) ---- */
+.ori1 .res{display:none;padding-top:22px}
+.ori1 .res.in{display:block;animation:ori1in .7s ease both}
+@keyframes ori1in{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+.ori1 .gano{display:inline-block;padding:12px 22px;border:3px solid var(--ac);transform:rotate(-2deg);margin:0 0 8px;background:#FFFFFF}
+.ori1 .gano small{display:block;font:700 11px 'JetBrains Mono',monospace;letter-spacing:.2em;color:var(--ac)}
+.ori1 .gano b{display:block;font:400 54px/1 'Archivo Black',sans-serif;letter-spacing:.02em;color:var(--ink)}
+.ori1 .gtxt{margin:0 0 14px;font-size:13.5px;color:var(--soft)}
+.ori1 img.mock{display:block;width:100%;max-width:300px;aspect-ratio:1/1;object-fit:contain;margin:0 auto 6px;border-radius:6px;filter:drop-shadow(0 14px 22px rgba(168,131,47,.28))}
+.ori1 .nom{font:400 23px 'Archivo Black',sans-serif;margin:0 0 6px;color:var(--ink)}
+.ori1 .precio{margin:0 0 6px;line-height:1}
+.ori1 .precio s{font-size:20px;color:var(--soft);opacity:.85}
+.ori1 .precio strong{font:400 50px 'Archivo Black',sans-serif;color:var(--ac);margin-left:8px}
+.ori1 .ahorro{display:inline-block;padding:4px 12px;background:rgba(62,122,95,.14);color:#2f6a4f;font-size:13px;font-weight:800;border-radius:999px}
+.ori1 .si{display:block;width:100%;margin:16px 0 0;padding:17px 12px;border:0;border-radius:10px;background:var(--ac);color:var(--act);cursor:pointer;box-shadow:0 6px 0 #7A5E22}
+.ori1 .si b{display:block;font:800 18px 'Inter',sans-serif;letter-spacing:.02em}
+.ori1 .si small{display:block;margin-top:2px;font:600 12.5px 'Inter',sans-serif;opacity:.9}
+.ori1 .si:active{transform:translateY(3px);box-shadow:0 3px 0 #7A5E22}
+.ori1 ul.pie{list-style:none;margin:14px 0 0;padding:0;font-size:13px;color:var(--soft)}
+.ori1 ul.pie li{margin:3px 0}.ori1 ul.pie li:before{content:"✓ ";color:var(--ac);font-weight:800}
+.ori1 .timer{margin:12px 0 0;font:700 13px 'JetBrains Mono',monospace;color:var(--ac)}
+.ori1 .fin{padding:6px 18px 30px}
+.ori1 .no{display:inline-block;margin-top:14px;padding:8px 12px;border:0;background:transparent;color:var(--soft);font:400 14px 'Inter',sans-serif;text-decoration:underline;cursor:pointer}
+</style>
+<noscript><style>.ori1 .res{display:block}.ori1 .caja-wrap,.ori1 .kick{display:none}</style></noscript>
+<div class="ori1" id="ori1">
+  <div class="tape"></div>
+  <div class="st">
+    <span class="ok">⏳ UN ULTIM LUCRU</span>
+    <h1 id="ori1H">Stai puțin, {first-name}. <em>Cel mai mult nu durează modelul: durează cuvintele.</em></h1>
+    <p class="lead">Dacă nu ai nevoie de ea, nicio problemă: nu ți-o mai propun.</p>
+    <p class="lead">Dar dacă ai spus nu <b>din cauza prețului</b>, ți-am pus ceva deoparte. Este <em>Biblioteca de exemple completate</em>: 120 de documente deja completate.</p>
+    <p class="lead">Aparatul ascunde un premiu. <b>Ai o singură încercare azi.</b></p>
+    <p class="kick">▮ CABINET ▮</p>
+    <div class="caja-wrap" id="ori1W">
+      <div class="mq">
+      <div class="safe" id="ori1S">
+        <div class="sign"><b>★ ÎNCEARCĂ-ȚI NOROCUL ★</b><small>O SINGURĂ ÎNCERCARE: AZI</small></div>
+        <div class="bul"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="plate"><span>PREMIUL · NR. 21</span><i class="led"></i></div>
+        <div class="reels">
+          <div class="reel"><div class="strip" id="ori1R-0"></div></div>
+          <div class="reel"><div class="strip" id="ori1R-1"></div></div>
+          <div class="reel"><div class="strip" id="ori1R-2"></div></div>
+          <div class="linea"></div>
+        </div>
+        <button class="abrir" id="ori1B" type="button">Trage maneta</button>
+        <div class="bandeja" id="ori1T"></div>
+        <div class="bul bj"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="nota">Ai o singură încercare. Reducerea pe care ți-am păstrat-o e înăuntru.</p>
+      </div>
+      <button class="pal" id="ori1L" type="button" aria-label="Trage maneta"><i></i></button>
+      </div>
+    </div>
+    <div class="res" id="ori1Q">
+      <div class="gano"><small>🎉 AI CÂȘTIGAT!</small><b>21% REDUCERE</b></div>
+      <p class="gtxt">Reducerea pe care ți-am păstrat-o. Valabilă doar pe acest ecran.</p>
+      <img class="mock" src="{product-image}" alt="Biblioteca de exemple completate" onerror="this.style.display='none'">
+      <h2 class="nom">Biblioteca de exemple completate</h2>
+      <p class="precio"><s>{compare}</s><strong>{price}</strong></p>
+      <p style="margin:0"><span class="ahorro">Economisești {savings}</span></p>
+      <button class="si" type="button" data-pp-accept><b>🎯 Vreau exemplele</b><small>Adaug Biblioteca cu {discount} reducere</small></button>
+      <ul class="pie"><li>120 de documente deja completate</li><li>Note, evaluări și planuri de tratament</li><li>Cadou ascuns în PDF</li><li>Garanție de 14 zile</li></ul>
+      <p class="timer">⏳ Prețul ăsta rămâne pe ecran timp de {timer}</p>
+    </div>
+  </div>
+  <div class="fin"><button class="no" type="button" data-pp-decline>Nu, mulțumesc, prefer să scriu totul singur, de la zero</button></div>
+</div>
+<script>
+(function(){
+  var SEC=['?','0','1','2','3','4','5','6','7','8','9','%'], OBJ=['2','1','%'], VUELTAS=2, MS=[1700,2500,3300];
+  function init(){
+    var raiz=document.getElementById('ori1'); if(!raiz||raiz.getAttribute('data-ready')) return; raiz.setAttribute('data-ready','1');
+    var btn=document.getElementById('ori1B'), safe=document.getElementById('ori1S'), res=document.getElementById('ori1Q');
+    var alto=92, pal=document.getElementById('ori1L'), tray=document.getElementById('ori1T'), tiras=[0,1,2].map(function(i){return document.getElementById('ori1R-'+i)}); if(!btn||!res||!tiras[0]) return;
+    tiras.forEach(function(t){ var h=''; for(var v=0;v<=VUELTAS;v++) SEC.forEach(function(c){h+='<span>'+c+'</span>';}); t.innerHTML=h; });
+    var hecho=false, reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    btn.addEventListener('click',function(){
+      if(hecho) return; hecho=true; btn.disabled=true; if(pal){pal.disabled=true;pal.classList.add('tirada');} btn.textContent='Se caută combinația…';
+      tiras.forEach(function(t,i){
+        var destino=(VUELTAS*SEC.length+SEC.indexOf(OBJ[i]))*alto;
+        t.style.transitionDuration=reduce?'0s':(MS[i]/1000)+'s';
+        t.style.transform='translateY(-'+destino+'px)';
+      });
+      setTimeout(function(){
+        safe.classList.add('abierta'); btn.textContent='S-a deschis!';
+        if(tray){var m='';for(var k=0;k<9;k++)m+='<b class="mon" style="left:'+(6+k*10)+'%;animation-delay:'+(k*0.07)+'s"></b>';tray.innerHTML=m;}
+        res.classList.add('in');
+        try{ res.scrollIntoView({behavior:'smooth',block:'start'}); }catch(e){}
+      }, reduce?150:MS[2]+450);
+    });
+    if(pal) pal.addEventListener('click',function(){btn.click();});
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init); else init();
+  setTimeout(init,400);
+})();
+</script>
+<script>(function(){var h=document.getElementById('ori1H');if(h)h.innerHTML=h.innerHTML.replace(/Stai puțin, (\{first-name\})?\./,'Stai puțin.');})();</script>
