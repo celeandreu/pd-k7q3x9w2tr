@@ -1,0 +1,163 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<div class="oto" id="oto">
+  <div class="oto__topbar"><div class="oto__wordmark">nova<span>Digitals</span></div><div class="oto__wordrule">✦ Kit Host 5 Stelle ✦</div></div>
+  <div class="oto__steps" aria-label="Ordine">
+    <div class="oto__step is-done"><span class="oto__step-dot">🛒</span><span class="oto__step-lbl">Ordine</span></div><i class="oto__step-line is-done"></i>
+    <div class="oto__step is-done"><span class="oto__step-dot">💳</span><span class="oto__step-lbl">Pagamento</span></div><i class="oto__step-line is-done"></i>
+    <div class="oto__step is-now"><span class="oto__step-dot">🎁</span><span class="oto__step-lbl">Il tuo regalo</span></div><i class="oto__step-line"></i>
+    <div class="oto__step"><span class="oto__step-dot">2</span><span class="oto__step-lbl">&nbsp;</span></div><i class="oto__step-line"></i>
+    <div class="oto__step"><span class="oto__step-dot">3</span><span class="oto__step-lbl">&nbsp;</span></div><i class="oto__step-line"></i>
+    <div class="oto__step"><span class="oto__step-dot">4</span><span class="oto__step-lbl">&nbsp;</span></div><i class="oto__step-line"></i>
+    <div class="oto__step"><span class="oto__step-dot">🔓</span><span class="oto__step-lbl">Accesso</span></div>
+  </div>
+  <div class="oto__stage">
+    <div class="oto__alert">
+      <span class="oto__alert-tag"><span class="oto__alert-pulse"></span> Offerta unica</span>
+      <h1 class="oto__h1">✅ Il tuo ordine è confermato<br><em>Ma chi pulisce sa davvero come deve essere la casa?</em></h1>
+      <p class="oto__sub">Il <b>Kit Host 5 Stelle</b> ti arriva via email entro 48 ore. Il kit spiega la casa all'ospite; il Manuale Operativo la spiega <b>a chi la prepara</b>: ogni passaggio scritto una volta sola, così la casa è perfetta anche quando cambia l'addetta o sei in vacanza.</p>
+    </div>
+    <div class="oto__prod">
+      <img src="{product-image}" alt="Manuale Operativo 5 Stelle" onerror="this.style.display='none'">
+      <h2 class="oto__prod-t">Manuale Operativo 5 Stelle</h2>
+      <p class="oto__prod-s">La casa gira come un hotel, anche senza di te.</p>
+      <p class="oto__ex">Ogni procedura è <b>una pagina con l'ordine esatto dei passaggi</b>: cosa si fa, in quanto tempo e come deve risultare. La stampi, la lasci a chi pulisce e smetti di controllare con le foto su WhatsApp. Per gli imprevisti c'è il protocollo: <b>cosa fare e cosa dire all'ospite</b>.</p>
+      <ul class="oto__prod-list"><li><b>7 procedure passo passo</b>: cambio ospite in 90 minuti, biancheria, controllo finale, scorte, manutenzione, apertura e chiusura stagione</li><li><b>Checklist per l'addetta alle pulizie</b>: stampabile, stanza per stanza, con gli standard «come deve essere»</li><li><b>Protocollo per 12 imprevisti</b>: caldaia, chiavi, rumore, danni, ritardi</li><li class="oto__gift"><b>Regalo nascosto, solo dentro il PDF:</b> «Calendario di manutenzione di 12 mesi»</li></ul>
+    </div>
+    <div class="oto__ctawrap is-in" id="otoCtaWrap">
+      <p class="oto__scar">Non è in vendita nella pagina principale e questa schermata <b>non si ripresenta dopo l'ordine</b>: puoi aggiungerlo solo ora, a prezzo da cliente.</p>
+      <div class="oto__price"><span class="oto__price-old">Valore totale: 49 €</span><span class="oto__price-now">{price}</span><span class="oto__price-tag">Pagamento unico</span></div>
+      <button class="oto__yes" type="button" data-pp-accept><b>Sì, lo voglio →</b><small>Aggiungo il Manuale Operativo a {price}</small></button>
+      <p class="oto__scar" style="margin:14px 0 0">Questa offerta compare una sola volta: tocca il pulsante e la aggiungi con un tocco, senza reinserire i dati della carta.</p>
+      <ul class="oto__trust"><li>Garanzia di 14 giorni</li><li>Pagamento unico, nessun rinnovo</li><li>Accesso via email entro 48 ore</li></ul>
+      <button class="oto__no" type="button" data-pp-decline>No grazie, continuo a controllare tutto io a ogni cambio ospite</button>
+    </div>
+  </div>
+</div>
+<style>
+  .oto{
+    /* ===================== ✏️ MARCA =====================
+       Sacá los colores del CSS de tu landing, no los inventes.
+       bg0/bg1/bg2 = fondo radial (oscuro abajo, más claro arriba)
+       violet -> magenta = degradé de los botones
+       lila = color de acento (palabras destacadas, etiquetas)
+       card/card2 = tarjetas · line = bordes
+       ==================================================== */
+    --bg0:#1E140F; --bg1:#2A1D16; --bg2:#3E2A1F; --card:#241913; --card2:#1A110C;
+    --violet:#C65A2E; --magenta:#E08C60; --lila:#F0C8AA; --deep:#33231A;
+    --ink:#ffffff; --soft:#b8b8b8; --muted:#8a8a8a; --line:rgba(198,90,46,.3);
+    --accent:#F0C8AA; --amber:#f59e0b;
+    --v:#C65A2E; --v-dk:#A9471F;
+    --head:'Inter',Arial,sans-serif; --body:'Inter',Arial,sans-serif;
+    width:100%; max-width:580px; margin:0 auto; border-radius:24px; overflow:hidden;
+    background:radial-gradient(ellipse at top,var(--bg2) 0%,var(--bg1) 60%,var(--bg0) 100%);
+    padding:0 0 34px; font-family:var(--body); box-sizing:border-box; color:#e8e8e8;
+    box-shadow:0 30px 80px -30px rgba(198,90,46,.55); position:relative;
+  }
+  .oto::before{content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:520px; height:280px; pointer-events:none;
+    background:radial-gradient(ellipse,rgba(198,90,46,.25) 0%,transparent 70%);}
+  .oto > *{position:relative; z-index:1;}
+  .oto *{box-sizing:border-box;}
+  .oto img{display:block; max-width:100%;}
+  /* ---------- TOPBAR: wordmark ---------- */
+  .oto__topbar{display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px 18px 16px;
+    border-bottom:1px solid var(--line); background:rgba(5,0,10,.55);}
+  .oto__wordmark{font-weight:900; font-size:24px; line-height:1; letter-spacing:-.02em; color:#fff;}
+  .oto__wordmark span{color:var(--lila); text-shadow:0 0 22px rgba(198,90,46,.55);}
+  .oto__wordrule{font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--lila); opacity:.85;}
+  /* ---------- STEPPER ---------- */
+  .oto__steps{display:flex; align-items:flex-start; justify-content:center; padding:24px 14px 30px; overflow:hidden;}
+  .oto__step{position:relative; display:flex; justify-content:center; flex:0 0 auto; min-width:0;}
+  .oto__step-dot{width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:14px; line-height:1;
+    color:transparent; transition:.3s ease;}
+  .oto__step-lbl{position:absolute; top:calc(100% + 7px); left:50%; transform:translateX(-50%);
+    font-size:10px; font-weight:700; color:var(--muted); white-space:nowrap; line-height:1.2;}
+  .oto__step.is-done .oto__step-dot{background:rgba(198,90,46,.3); border-color:rgba(240,200,170,.6); color:#fff;}
+  .oto__step.is-done .oto__step-lbl{color:var(--soft);}
+  .oto__step.is-now{z-index:1;}
+  .oto__step.is-now .oto__step-dot{color:#fff; border:none; background:linear-gradient(135deg,var(--violet),var(--magenta));
+    transform:scale(1.14); animation:otoPulse 1.8s infinite;}
+  .oto__step.is-now .oto__step-lbl{color:#fff; font-weight:800;}
+  @keyframes otoPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,140,96,.5);}70%{box-shadow:0 0 0 11px rgba(224,140,96,0);}}
+  .oto__step-line{flex:1 1 auto; height:2px; background:rgba(255,255,255,.08); margin-top:17px; min-width:6px; max-width:34px; border-radius:2px;}
+  .oto__step-line.is-done{background:linear-gradient(90deg,var(--violet),var(--lila));}
+  .oto__stage{padding:18px 24px 0;}
+  /* ---------- ALERTA ---------- */
+  .oto__alert{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line);
+    border-radius:20px; padding:26px 22px; text-align:center; margin-bottom:26px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+  .oto__alert-tag{display:inline-flex; align-items:center; gap:8px; background:rgba(198,90,46,.15); color:var(--lila);
+    border:1px solid rgba(198,90,46,.4); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    padding:7px 16px; border-radius:999px; margin-bottom:16px;}
+  .oto__alert-pulse{width:7px; height:7px; border-radius:50%; background:var(--magenta); box-shadow:0 0 0 3px rgba(224,140,96,.3); animation:otoBlink 1.2s infinite;}
+  @keyframes otoBlink{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .oto__h1{font-size:clamp(26px,5.8vw,36px); font-weight:900; line-height:1.08; letter-spacing:-.02em;
+    margin:0 0 13px; text-wrap:balance; color:#fff;}
+  .oto__h1 em{font-style:normal; color:var(--lila); text-shadow:0 0 28px rgba(198,90,46,.45); display:inline-block;}
+  .oto__sub{font-size:15px; line-height:1.65; color:var(--soft); font-weight:500; margin:0 auto; max-width:440px;}
+  .oto__sub b{color:#fff; font-weight:700;}
+  /* ---------- VIDEO ---------- */
+  .oto__vsl-label{display:flex; align-items:center; justify-content:center; gap:9px;
+    font-size:clamp(15px,3.6vw,18px); font-weight:800; color:#fff; margin:0 0 14px; text-align:center;}
+  .oto__vsl-label span{animation:otoBob 1.5s ease-in-out infinite;}
+  .oto__vsl-label span:last-child{animation-delay:.2s;}
+  @keyframes otoBob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+  .oto__vslwrap{width:100%; max-width:400px; margin:0 auto 22px; border-radius:20px; overflow:hidden; background:#0d0d0d;
+    border:1px solid rgba(198,90,46,.45); box-shadow:0 24px 70px rgba(198,90,46,.3);}
+  /* ---------- ESPERA ---------- */
+  .oto__wait{display:flex; align-items:center; justify-content:center; gap:10px; font-size:13.5px; font-weight:700;
+    color:var(--soft); padding:16px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:16px;}
+  .oto__wait-spin{width:16px; height:16px; border:2.5px solid rgba(240,200,170,.25); border-top-color:var(--lila);
+    border-radius:50%; animation:otoSpin .9s linear infinite; flex-shrink:0;}
+  @keyframes otoSpin{to{transform:rotate(360deg);}}
+  /* ---------- CTA ---------- */
+  .oto__ctawrap{display:none;}
+  .oto__ctawrap.is-in{display:block; animation:otoIn .5s cubic-bezier(.2,.8,.2,1);}
+  @keyframes otoIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+  .oto__price{display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;}
+  .oto__price-old{font-size:21px; font-weight:700; color:#777; text-decoration:line-through;}
+  .oto__price-old:empty{display:none;}
+  .oto__price-now{font-size:clamp(44px,10vw,60px); font-weight:900; color:#fff; line-height:1; letter-spacing:-.03em;}
+  .oto__price-tag{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--deep);
+    background:var(--lila); padding:6px 13px; border-radius:999px; box-shadow:0 0 18px rgba(198,90,46,.6);}
+  /* botón pastilla con degradé, texto blanco en mayúsculas */
+  .oto__yes{display:block; width:100%; text-align:center; text-decoration:none !important; border:none; cursor:pointer;
+    appearance:none; font-family:var(--head); color:#fff !important; border-radius:999px; padding:19px 24px;
+    background:linear-gradient(135deg,var(--violet),var(--magenta));
+    box-shadow:0 10px 34px rgba(198,90,46,.45); transition:transform .2s ease, box-shadow .2s ease;
+    animation:otoGlow 2.4s ease-in-out infinite;}
+  .oto__yes b{display:block; font-size:clamp(15px,3.8vw,18px); font-weight:900; letter-spacing:.5px; text-transform:uppercase;}
+  .oto__yes small{display:block; font-size:12px; font-weight:600; opacity:.85; margin-top:4px;}
+  .oto__yes:hover{transform:translateY(-2px) scale(1.02);}
+  .oto__yes:active{transform:translateY(1px) scale(.99);}
+  @keyframes otoGlow{0%,100%{box-shadow:0 10px 34px rgba(198,90,46,.45);}50%{box-shadow:0 10px 44px rgba(224,140,96,.55);}}
+  .oto__trust{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 15px; margin:22px 0 0; padding:0;}
+  .oto__trust li{font-size:12px; font-weight:600; color:var(--soft); display:flex; align-items:center; gap:6px;}
+  .oto__trust li::before{content:''; width:17px; height:17px; border-radius:50%; flex-shrink:0;
+    background:rgba(198,90,46,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d183ff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/10px no-repeat;}
+  .oto__no{display:block; width:100%; text-align:center; margin:22px auto 0; max-width:340px; font-family:var(--body);
+    background:none; border:none; cursor:pointer; padding:6px; font-size:13px; font-weight:600; color:var(--muted);
+    text-decoration:underline; text-underline-offset:3px; transition:color .2s ease;}
+  .oto__no:hover{color:#fff;}
+  @media (max-width:480px){
+    .oto{border-radius:0;}
+    .oto__stage{padding:16px 16px 0;}
+    .oto__steps{padding:20px 10px 28px;}
+    .oto__step-dot{width:32px; height:32px; font-size:13px;}
+    .oto__step-lbl{font-size:9px;}
+    .oto__step-line{margin-top:15px; max-width:22px;}
+    .oto__alert{padding:22px 16px;}
+    .oto__wordmark{font-size:21px;}
+  }
+  .oto__prod{background:linear-gradient(180deg,var(--card),var(--card2));border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 24px;text-align:center}
+  .oto__prod img{width:100%;max-width:300px;aspect-ratio:1/1;object-fit:contain;border-radius:14px;margin:0 auto 12px;display:block;background:#fff}
+  .oto__prod-t{font-size:22px;font-weight:900;color:#fff;margin:0 0 4px}
+  .oto__prod-s{font-size:14.5px;color:var(--soft);margin:0 0 14px}
+  .oto__prod-list{list-style:none;margin:0;padding:0;text-align:left}
+  .oto__prod-list li{position:relative;padding:8px 0 8px 28px;font-size:14.5px;line-height:1.5;color:var(--soft);border-top:1px solid var(--line)}
+  .oto__prod-list li:first-child{border-top:0}
+  .oto__prod-list li::before{content:'✓';position:absolute;left:4px;top:8px;color:var(--lila);font-weight:900}
+  .oto__prod-list b{color:#fff}
+.oto__ex{font-size:14.5px;line-height:1.6;color:var(--soft);margin:0 0 14px;text-align:left}.oto__ex b{color:#fff}.oto__scar{font-size:13px;line-height:1.5;color:var(--soft);text-align:center;margin:0 0 16px}.oto__scar b{color:#fff}.oto__gift{background:rgba(255,255,255,.06);border:1px solid var(--lila);border-radius:12px;padding:10px 12px 10px 30px !important;margin-top:6px}</style>

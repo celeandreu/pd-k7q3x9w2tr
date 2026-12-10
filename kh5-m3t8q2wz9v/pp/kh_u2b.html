@@ -1,0 +1,284 @@
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<div class="oto" id="oto">
+  <!-- ✏️ LOGO: igual que en el OTO -->
+  <div class="oto__topbar">
+    <div class="oto__wordmark">nova<span>Digitals</span></div>
+    <div class="oto__wordrule">✦ Kit Host 5 Stelle ✦</div>
+  </div>
+  <div class="oto__stage" style="padding-top:28px;">
+    <!-- ✏️ HEADLINE: primera línea en blanco, lo que va en <em> sale en el color de acento -->
+    <h1 class="oto__h1" style="text-align:center;">Ultimo giro, {first-name}. <em>Questa volta il premio è più grande.</em></h1>
+    <hr class="ds__rule">
+    <!-- ✏️ SUBHEADLINE: párrafo 1 = "si fue por el precio..." · párrafo 2 = qué gana con el producto -->
+    <p class="ds__lead">La ruota nasconde uno sconto più grande su <em>Host in Regola</em>.</p>
+    <p class="ds__lead">Scadenzario, 9 schede e 3 modelli, pronti. Dopo questa schermata non te lo propongo più.</p>
+    <!-- ✏️ GANCHO DE LA RULETA -->
+    <figure style="margin:22px auto 4px;max-width:300px;background:#fff;border-radius:18px;padding:8px"><img src="{product-image}" alt="Host in Regola" style="width:100%;aspect-ratio:1/1;object-fit:contain;border-radius:12px;display:block" onerror="this.parentNode.style.display='none'"></figure>
+    <div class="ds__hook">
+      <span class="ds__hook-top">Non l'ho mai fatto prima</span>
+      <p class="ds__hook-big">Un solo giro.<br>Quello che esce è <em>tuo</em>.</p>
+    </div>
+    <!-- ===== RULETA ===== -->
+    <!-- ✏️ NÚMEROS DE LA RUEDA: cambiá los % de cada porción. La 4ª (157.5deg) es la ganadora. -->
+    <div class="ds__wheelbox" id="dsWheelBox">
+      <div class="ds__wheel-wrap">
+        <div class="ds__pointer"></div>
+        <div class="ds__wheel" id="dsWheel">
+        <div class="ds__seg" style="transform:rotate(22.5deg)"><span style="top:-115px">20%</span></div>
+        <div class="ds__seg" style="transform:rotate(67.5deg)"><span style="top:-115px">33%</span></div>
+        <div class="ds__seg" style="transform:rotate(112.5deg)"><span style="top:-115px">15%</span></div>
+        <div class="ds__seg" style="transform:rotate(157.5deg)"><span style="top:-115px">47%</span></div><!-- ← GANADORA -->
+        <div class="ds__seg" style="transform:rotate(202.5deg)"><span style="top:-115px">40%</span></div>
+        <div class="ds__seg" style="transform:rotate(247.5deg)"><span style="top:-115px">28%</span></div>
+        <div class="ds__seg" style="transform:rotate(292.5deg)"><span style="top:-115px">38%</span></div>
+        <div class="ds__seg" style="transform:rotate(337.5deg)"><span style="top:-115px">25%</span></div>
+        </div>
+        <!-- ✏️ emoji del centro de la rueda -->
+        <div class="ds__hub">✨</div>
+      </div>
+      <button class="ds__spin" id="dsSpin" type="button">Gira la ruota</button>
+    </div>
+    <!-- ===== RESULTADO ===== -->
+    <div class="ds__result" id="dsResult">
+      <!-- ✏️ RESULTADO: el mismo % que la porción ganadora -->
+      <div class="ds__won">
+        <span class="ds__won-kicker">🎉 HAI VINTO!</span>
+        <div class="ds__won-big">47% DI SCONTO</div>
+        <p class="ds__won-txt">Lo sconto che ho messo da parte per te. Vale solo in questa schermata.</p>
+      </div>
+      <!-- ✏️ PRECIOS FIJOS (ver nota del encabezado): precio del OTO tachado / precio con descuento -->
+      <div class="oto__price">
+        <span class="oto__price-old">{compare}</span>
+        <span class="oto__price-now">{price}</span>
+        <span class="oto__price-tag">Pagamento unico</span>
+      </div>
+      <!-- ✏️ BOTÓN SÍ -->
+      <button class="oto__yes" type="button" data-pp-accept>
+        <b>🎯 Voglio Host in Regola</b>
+        <small>Aggiungo Host in Regola con {discount} di sconto</small>
+      </button>
+      <!-- ✏️ GARANTÍAS -->
+      <ul class="oto__trust"><li>Garanzia di 14 giorni</li><li>Pagamento unico, nessun rinnovo</li><li>Accesso via email entro 48 ore</li></ul>
+      <!-- ✏️ BOTÓN NO -->
+      <button class="oto__no" type="button" data-pp-decline>No grazie, la burocrazia la capisco da solo</button>
+    </div>
+  </div>
+</div>
+<style>
+  .oto{
+    /* ===================== ✏️ MARCA =====================
+       Los mismos valores que en la plantilla del OTO.
+       bg0/bg1/bg2 = fondo radial (oscuro abajo, más claro arriba)
+       violet -> magenta = degradé de los botones
+       lila = color de acento (palabras destacadas, etiquetas)
+       card/card2 = tarjetas · line = bordes
+       ==================================================== */
+    --bg0:#1E140F; --bg1:#2A1D16; --bg2:#3E2A1F; --card:#241913; --card2:#1A110C;
+    --violet:#C65A2E; --magenta:#E08C60; --lila:#F0C8AA; --deep:#33231A;
+    --ink:#ffffff; --soft:#b8b8b8; --muted:#8a8a8a; --line:rgba(198,90,46,.3);
+    --accent:#F0C8AA; --amber:#f59e0b;
+    --v:#C65A2E; --v-dk:#A9471F;
+    --head:'Inter',Arial,sans-serif; --body:'Inter',Arial,sans-serif;
+    width:100%; max-width:580px; margin:0 auto; border-radius:24px; overflow:hidden;
+    background:radial-gradient(ellipse at top,var(--bg2) 0%,var(--bg1) 60%,var(--bg0) 100%);
+    padding:0 0 34px; font-family:var(--body); box-sizing:border-box; color:#e8e8e8;
+    box-shadow:0 30px 80px -30px rgba(198,90,46,.55); position:relative;
+  }
+  .oto::before{content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%);
+    width:520px; height:280px; pointer-events:none;
+    background:radial-gradient(ellipse,rgba(198,90,46,.25) 0%,transparent 70%);}
+  .oto > *{position:relative; z-index:1;}
+  .oto *{box-sizing:border-box;}
+  .oto img{display:block; max-width:100%;}
+  /* ---------- TOPBAR: wordmark ---------- */
+  .oto__topbar{display:flex; flex-direction:column; align-items:center; gap:6px; padding:20px 18px 16px;
+    border-bottom:1px solid var(--line); background:rgba(5,0,10,.55);}
+  .oto__wordmark{font-weight:900; font-size:24px; line-height:1; letter-spacing:-.02em; color:#fff;}
+  .oto__wordmark span{color:var(--lila); text-shadow:0 0 22px rgba(198,90,46,.55);}
+  .oto__wordrule{font-size:10.5px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--lila); opacity:.85;}
+  /* ---------- STEPPER ---------- */
+  .oto__steps{display:flex; align-items:flex-start; justify-content:center; padding:24px 14px 30px; overflow:hidden;}
+  .oto__step{position:relative; display:flex; justify-content:center; flex:0 0 auto; min-width:0;}
+  .oto__step-dot{width:36px; height:36px; border-radius:50%; display:grid; place-items:center;
+    background:rgba(255,255,255,.04); border:1px solid var(--line); font-size:14px; line-height:1;
+    color:transparent; transition:.3s ease;}
+  .oto__step-lbl{position:absolute; top:calc(100% + 7px); left:50%; transform:translateX(-50%);
+    font-size:10px; font-weight:700; color:var(--muted); white-space:nowrap; line-height:1.2;}
+  .oto__step.is-done .oto__step-dot{background:rgba(198,90,46,.3); border-color:rgba(240,200,170,.6); color:#fff;}
+  .oto__step.is-done .oto__step-lbl{color:var(--soft);}
+  .oto__step.is-now{z-index:1;}
+  .oto__step.is-now .oto__step-dot{color:#fff; border:none; background:linear-gradient(135deg,var(--violet),var(--magenta));
+    transform:scale(1.14); animation:otoPulse 1.8s infinite;}
+  .oto__step.is-now .oto__step-lbl{color:#fff; font-weight:800;}
+  @keyframes otoPulse{0%,100%{box-shadow:0 0 0 0 rgba(224,140,96,.5);}70%{box-shadow:0 0 0 11px rgba(224,140,96,0);}}
+  .oto__step-line{flex:1 1 auto; height:2px; background:rgba(255,255,255,.08); margin-top:17px; min-width:6px; max-width:34px; border-radius:2px;}
+  .oto__step-line.is-done{background:linear-gradient(90deg,var(--violet),var(--lila));}
+  .oto__stage{padding:18px 24px 0;}
+  /* ---------- ALERTA ---------- */
+  .oto__alert{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line);
+    border-radius:20px; padding:26px 22px; text-align:center; margin-bottom:26px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+  .oto__alert-tag{display:inline-flex; align-items:center; gap:8px; background:rgba(198,90,46,.15); color:var(--lila);
+    border:1px solid rgba(198,90,46,.4); font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase;
+    padding:7px 16px; border-radius:999px; margin-bottom:16px;}
+  .oto__alert-pulse{width:7px; height:7px; border-radius:50%; background:var(--magenta); box-shadow:0 0 0 3px rgba(224,140,96,.3); animation:otoBlink 1.2s infinite;}
+  @keyframes otoBlink{0%,100%{opacity:1;}50%{opacity:.3;}}
+  .oto__h1{font-size:clamp(26px,5.8vw,36px); font-weight:900; line-height:1.08; letter-spacing:-.02em;
+    margin:0 0 13px; text-wrap:balance; color:#fff;}
+  .oto__h1 em{font-style:normal; color:var(--lila); text-shadow:0 0 28px rgba(198,90,46,.45); display:inline-block;}
+  .oto__sub{font-size:15px; line-height:1.65; color:var(--soft); font-weight:500; margin:0 auto; max-width:440px;}
+  .oto__sub b{color:#fff; font-weight:700;}
+  /* ---------- VIDEO ---------- */
+  .oto__vsl-label{display:flex; align-items:center; justify-content:center; gap:9px;
+    font-size:clamp(15px,3.6vw,18px); font-weight:800; color:#fff; margin:0 0 14px; text-align:center;}
+  .oto__vsl-label span{animation:otoBob 1.5s ease-in-out infinite;}
+  .oto__vsl-label span:last-child{animation-delay:.2s;}
+  @keyframes otoBob{0%,100%{transform:translateY(0);}50%{transform:translateY(4px);}}
+  .oto__vslwrap{width:100%; max-width:400px; margin:0 auto 22px; border-radius:20px; overflow:hidden; background:#0d0d0d;
+    border:1px solid rgba(198,90,46,.45); box-shadow:0 24px 70px rgba(198,90,46,.3);}
+  /* ---------- ESPERA ---------- */
+  .oto__wait{display:flex; align-items:center; justify-content:center; gap:10px; font-size:13.5px; font-weight:700;
+    color:var(--soft); padding:16px; background:rgba(255,255,255,.03); border:1px solid var(--line); border-radius:16px;}
+  .oto__wait-spin{width:16px; height:16px; border:2.5px solid rgba(240,200,170,.25); border-top-color:var(--lila);
+    border-radius:50%; animation:otoSpin .9s linear infinite; flex-shrink:0;}
+  @keyframes otoSpin{to{transform:rotate(360deg);}}
+  /* ---------- CTA ---------- */
+  .oto__ctawrap{display:none;}
+  .oto__ctawrap.is-in{display:block; animation:otoIn .5s cubic-bezier(.2,.8,.2,1);}
+  @keyframes otoIn{from{opacity:0; transform:translateY(16px);} to{opacity:1; transform:translateY(0);}}
+  .oto__price{display:flex; align-items:baseline; justify-content:center; flex-wrap:wrap; gap:12px; margin-bottom:18px;}
+  .oto__price-old{font-size:21px; font-weight:700; color:#777; text-decoration:line-through;}
+  .oto__price-old:empty{display:none;}
+  .oto__price-now{font-size:clamp(44px,10vw,60px); font-weight:900; color:#fff; line-height:1; letter-spacing:-.03em;}
+  .oto__price-tag{font-size:11px; font-weight:800; letter-spacing:.1em; text-transform:uppercase; color:var(--deep);
+    background:var(--lila); padding:6px 13px; border-radius:999px; box-shadow:0 0 18px rgba(198,90,46,.6);}
+  /* botón pastilla con degradé, texto blanco en mayúsculas */
+  .oto__yes{display:block; width:100%; text-align:center; text-decoration:none !important; border:none; cursor:pointer;
+    appearance:none; font-family:var(--head); color:#fff !important; border-radius:999px; padding:19px 24px;
+    background:linear-gradient(135deg,var(--violet),var(--magenta));
+    box-shadow:0 10px 34px rgba(198,90,46,.45); transition:transform .2s ease, box-shadow .2s ease;
+    animation:otoGlow 2.4s ease-in-out infinite;}
+  .oto__yes b{display:block; font-size:clamp(15px,3.8vw,18px); font-weight:900; letter-spacing:.5px; text-transform:uppercase;}
+  .oto__yes small{display:block; font-size:12px; font-weight:600; opacity:.85; margin-top:4px;}
+  .oto__yes:hover{transform:translateY(-2px) scale(1.02);}
+  .oto__yes:active{transform:translateY(1px) scale(.99);}
+  @keyframes otoGlow{0%,100%{box-shadow:0 10px 34px rgba(198,90,46,.45);}50%{box-shadow:0 10px 44px rgba(224,140,96,.55);}}
+  .oto__trust{list-style:none; display:flex; flex-wrap:wrap; justify-content:center; gap:8px 15px; margin:22px 0 0; padding:0;}
+  .oto__trust li{font-size:12px; font-weight:600; color:var(--soft); display:flex; align-items:center; gap:6px;}
+  .oto__trust li::before{content:''; width:17px; height:17px; border-radius:50%; flex-shrink:0;
+    background:rgba(198,90,46,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23d183ff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'/%3E%3C/svg%3E") center/10px no-repeat;}
+  .oto__no{display:block; width:100%; text-align:center; margin:22px auto 0; max-width:340px; font-family:var(--body);
+    background:none; border:none; cursor:pointer; padding:6px; font-size:13px; font-weight:600; color:var(--muted);
+    text-decoration:underline; text-underline-offset:3px; transition:color .2s ease;}
+  .oto__no:hover{color:#fff;}
+  @media (max-width:480px){
+    .oto{border-radius:0;}
+    .oto__stage{padding:16px 16px 0;}
+    .oto__steps{padding:20px 10px 28px;}
+    .oto__step-dot{width:32px; height:32px; font-size:13px;}
+    .oto__step-lbl{font-size:9px;}
+    .oto__step-line{margin-top:15px; max-width:22px;}
+    .oto__alert{padding:22px 16px;}
+    .oto__wordmark{font-size:21px;}
+  }
+  /* ============ DOWNSELL: RULETA ============ */
+  .ds__lead{font-size:15.5px; line-height:1.68; color:var(--soft); font-weight:500; margin:0 0 14px;}
+  .ds__lead:last-of-type{margin-bottom:0;}
+  .ds__lead b{color:#fff; font-weight:700;}
+  .ds__lead em{font-style:normal; color:var(--lila); font-weight:700;}
+  .ds__rule{height:1px; border:0; margin:22px 0; background:linear-gradient(90deg,transparent,rgba(240,200,170,.6),transparent);}
+  .ds__hook{background:linear-gradient(180deg,var(--card),var(--card2)); border:1px solid var(--line); border-radius:20px;
+    padding:20px; text-align:center; margin:22px 0 4px; box-shadow:0 10px 30px rgba(0,0,0,.5);}
+  .ds__hook-top{font-size:11px; font-weight:800; letter-spacing:.16em; text-transform:uppercase; color:var(--lila); display:block; margin-bottom:8px;}
+  .ds__hook-big{font-size:clamp(19px,4.8vw,24px); font-weight:900; line-height:1.18; margin:0; color:#fff; letter-spacing:-.01em;}
+  .ds__hook-big em{font-style:normal; color:var(--lila);}
+  .ds__wheelbox{text-align:center; margin:26px 0 6px;}
+  .ds__wheel-wrap{position:relative; width:min(320px,82vw); aspect-ratio:1/1; margin:0 auto 24px;}
+  .ds__pointer{position:absolute; top:-8px; left:50%; transform:translateX(-50%); z-index:3; width:0; height:0;
+    border-left:15px solid transparent; border-right:15px solid transparent; border-top:26px solid #fff;
+    filter:drop-shadow(0 0 8px rgba(224,140,96,.8));}
+  .ds__wheel{position:absolute; inset:0; border-radius:50%; border:8px solid #241913;
+    box-shadow:0 0 0 3px rgba(240,200,170,.7), 0 0 50px rgba(198,90,46,.55);
+    transition:transform 5s cubic-bezier(.12,.72,.08,1);
+    /* ✏️ COLORES DE LAS 8 PORCIONES (en orden, de a 45°).
+       Usá tonos medios u oscuros de tu marca: el número va en blanco
+       y tiene que leerse en las 8. */
+    background:
+      repeating-conic-gradient(rgba(255,255,255,.18) 0deg 1deg, transparent 1deg 45deg),
+      conic-gradient(
+        #C65A2E   0deg  45deg,
+        #E08C60  45deg  90deg,
+        #3E2A1F  90deg 135deg,
+        #E08C60 135deg 180deg,
+        #A9471F 180deg 225deg,
+        #C65A2E 225deg 270deg,
+        #3E2A1F 270deg 315deg,
+        #A9471F 315deg 360deg);}
+  .ds__seg{position:absolute; left:50%; top:50%; width:0; height:0; color:#fff; font-size:18px; font-weight:900;
+    text-shadow:0 2px 6px rgba(0,0,0,.55);}
+  .ds__seg span{position:absolute; transform:translate(-50%,-50%); white-space:nowrap;}
+  .ds__hub{position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); z-index:2; width:64px; height:64px;
+    border-radius:50%; background:#2A1D16; box-shadow:0 0 0 3px var(--lila), 0 0 20px rgba(198,90,46,.7);
+    display:grid; place-items:center; font-size:23px;}
+  /* mismo botón que el OTO */
+  .ds__spin{width:100%; max-width:330px; font-family:var(--head); color:#fff; border:none; border-radius:999px;
+    padding:18px 24px; font-size:17px; font-weight:900; letter-spacing:.5px; text-transform:uppercase; cursor:pointer;
+    background:linear-gradient(135deg,var(--violet),var(--magenta)); box-shadow:0 10px 34px rgba(198,90,46,.45);
+    transition:transform .2s ease;}
+  .ds__spin:hover:not(:disabled){transform:translateY(-2px) scale(1.02);}
+  .ds__spin:disabled{opacity:.45; cursor:default;}
+  .ds__result{display:none;}
+  .ds__result.is-in{display:block; animation:otoIn .55s cubic-bezier(.2,.8,.2,1);}
+  .ds__won{background:linear-gradient(135deg,#C65A2E,#E08C60); color:#fff; border-radius:22px; padding:26px 22px;
+    text-align:center; margin:0 0 22px; box-shadow:0 20px 50px -18px rgba(224,140,96,.6); position:relative; overflow:hidden;}
+  .ds__won::before{content:''; position:absolute; top:-42px; right:-42px; width:130px; height:130px; border-radius:50%; background:#fff; opacity:.12;}
+  .ds__won::after{content:''; position:absolute; bottom:-48px; left:-38px; width:130px; height:130px; border-radius:50%; background:#33231A; opacity:.25;}
+  .ds__won-kicker,.ds__won-big,.ds__won-txt{position:relative; z-index:2;}
+  .ds__won-kicker{display:block; font-size:11.5px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; color:#fff; opacity:.9;}
+  .ds__won-big{font-size:clamp(40px,10vw,56px); font-weight:900; line-height:1.02; margin:7px 0; color:#fff; letter-spacing:-.03em;}
+  .ds__won-txt{font-size:14.5px; color:rgba(255,255,255,.85); margin:0; line-height:1.55; font-weight:500;}
+  .ds__won-txt b{color:#fff; font-weight:800;}
+  @media (prefers-reduced-motion:reduce){ .ds__wheel{transition-duration:.01ms;} }
+</style>
+<script>
+(function(){
+  var SEG_COUNT = 8;     /* porciones de la ruleta */
+  var WIN_INDEX = 3;     /* ✏️ índice de la porción ganadora (base 0: la 1ª es 0, la 4ª es 3) */
+  var VUELTAS   = 6;     /* vueltas completas antes de frenar */
+  var SPIN_MS   = 5000;  /* debe coincidir con la transition del CSS */
+  function init(){
+    var root = document.getElementById('oto');
+    if(!root || root.getAttribute('data-ready')) return;
+    root.setAttribute('data-ready','1');
+    var wheel  = document.getElementById('dsWheel');
+    var spin   = document.getElementById('dsSpin');
+    var result = document.getElementById('dsResult');
+    var box    = document.getElementById('dsWheelBox');
+    if(!wheel || !spin) return;
+    var girado = false;
+    spin.addEventListener('click', function(){
+      if(girado) return;
+      girado = true;
+      spin.disabled = true;
+      spin.textContent = 'Gira…';
+      var paso   = 360 / SEG_COUNT;
+      var centro = WIN_INDEX * paso + paso / 2;
+      /* jitter dentro de la porción: nunca se pasa de la mitad del ancho */
+      var jitter = (Math.random() * 2 - 1) * (paso / 2 - 13.5);
+      var giro   = VUELTAS * 360 - centro + jitter;
+      wheel.style.transform = 'rotate(' + giro + 'deg)';
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function(){
+        spin.textContent = 'Fatto!';
+        if(box) box.style.opacity = '.55';
+        result.classList.add('is-in');
+        result.scrollIntoView({behavior:'smooth', block:'center'});
+      }, reduce ? 150 : SPIN_MS + 350);
+    });
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', init); }
+  else { init(); }
+  setTimeout(init, 400);
+})();
+</script>
